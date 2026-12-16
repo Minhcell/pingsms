@@ -37,6 +37,11 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Chèn khóa kích hoạt
+        env:
+          PUB: ${{ secrets.UNLOCK_PUBKEY }}
+          PUB_DEFAULT: "BBEKRpBYPPtPeG9028ZstI0jEN2uyJQLXt3OY2z8OAfzcpvq0N63CyuYIjtTgKPDDOtgO9Az3hpNJgHwRZ112uA"
+        run: bash "$GITHUB_WORKSPACE/tools/unlock/inject.sh"
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
 
